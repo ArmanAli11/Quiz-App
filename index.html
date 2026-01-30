@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dynamic Quiz</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="app">
+    <!-- Welcome / Setup Screen -->
+    <section id="welcome-screen" class="screen active">
+      <div class="welcome-card">
+        <h1>Dynamic Quiz</h1>
+        <p class="tagline">Pick a category and difficulty, then start the timer.</p>
+        <form id="quiz-setup">
+          <label for="category">Category</label>
+          <select id="category" name="category" required>
+            <option value="">Select category</option>
+            <option value="general">General Knowledge</option>
+            <option value="science">Science</option>
+            <option value="history">History</option>
+            <option value="programming">Programming</option>
+          </select>
+          <label for="difficulty">Difficulty</label>
+          <select id="difficulty" name="difficulty" required>
+            <option value="">Select difficulty</option>
+            <option value="easy">Easy</option>
+            <option value="medium">Medium</option>
+            <option value="hard">Hard</option>
+          </select>
+          <label for="timer-seconds">Time per question (seconds)</label>
+          <input type="number" id="timer-seconds" name="timerSeconds" value="15" min="5" max="120" step="5">
+          <button type="submit" id="start-quiz-btn" class="btn btn-primary">Start Quiz</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Quiz Screen -->
+    <section id="quiz-screen" class="screen">
+      <header class="quiz-header">
+        <span id="quiz-category-badge" class="badge"></span>
+        <span id="quiz-difficulty-badge" class="badge"></span>
+        <div class="quiz-meta">
+          <span id="question-counter">Question 1 of 5</span>
+          <div class="timer-wrap">
+            <span class="timer-label">Time left</span>
+            <span id="timer-display" class="timer">15</span>
+          </div>
+        </div>
+      </header>
+      <div class="quiz-content">
+        <p id="question-text" class="question-text"></p>
+        <ul id="options-list" class="options-list" role="listbox"></ul>
+        <div class="quiz-actions">
+          <button type="button" id="next-question-btn" class="btn btn-secondary" disabled>Next</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Results Screen -->
+    <section id="results-screen" class="screen">
+      <div class="results-card">
+        <h2>Quiz Results</h2>
+        <div class="results-summary">
+          <div class="stat-box">
+            <span id="result-score" class="stat-value">0</span>
+            <span class="stat-label">Score</span>
+          </div>
+          <div class="stat-box">
+            <span id="result-accuracy" class="stat-value">0%</span>
+            <span class="stat-label">Accuracy</span>
+          </div>
+          <div class="stat-box">
+            <span id="result-time" class="stat-value">0s</span>
+            <span class="stat-label">Total Time</span>
+          </div>
+        </div>
+        <div class="charts-row">
+          <div class="chart-container">
+            <canvas id="accuracy-chart"></canvas>
+            <p class="chart-title">Correct vs Incorrect</p>
+          </div>
+          <div class="chart-container">
+            <canvas id="time-chart"></canvas>
+            <p class="chart-title">Time per Question (s)</p>
+          </div>
+        </div>
+        <div class="result-details">
+          <h3>Question breakdown</h3>
+          <ul id="result-breakdown"></ul>
+        </div>
+        <button type="button" id="retry-btn" class="btn btn-primary">Try Again</button>
+      </div>
+    </section>
+  </div>
+
+  <script src="js/questions.js"></script>
+  <script src="js/quiz.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+selenium>=4.15.0
+webdriver-manager>=4.0.0
+# Optional: for create_video_from_screenshots.py (screen recording)
+# imageio>=2.31.0
+# imageio-ffmpeg>=0.4.9
+# Pillow>=10.0.0
